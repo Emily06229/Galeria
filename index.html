@@ -1,0 +1,1482 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería Virtual</title>
+
+  <style>
+    /* General */
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* Menú - Más delgado */
+    header {
+      background: rgba(0, 0, 0, 0.2);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: flex-end;
+      padding: 8px 30px;
+      margin: 0;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: normal;
+      transition: color 0.3s;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul li a:hover {
+      color: #CD5C5C;
+    }
+
+    /* Hero - Mejorado para móviles */
+    .hero {
+      height: 100vh;
+      background: url("img/fondo.jpg") no-repeat center center/cover;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 300;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: normal;
+      opacity: 0.9;
+    }
+
+    /* Biografía estilo 50/50 - Mejorado para móviles */
+    .biografia {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      padding: 80px 50px;
+      gap: 50px;
+      background: #f5f1e8;
+      margin: 0;
+    }
+
+    .bio-imagen {
+      flex: 1;
+      min-width: 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .bio-imagen img {
+      width: 100%;
+      max-width: 550px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .bio-texto {
+      flex: 1;
+      min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+    }
+
+    .bio-texto h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .bio-texto p {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+
+    .bio-texto .quote {
+      font-style: italic;
+      color: #CD5C5C;
+      border-left: 4px solid #CD5C5C;
+      padding-left: 15px;
+      margin: 20px 0;
+      font-size: 1.2rem;
+    }
+
+    /* Galería con fondo gris medio elegante - Mejorado spacing */
+    .galeria {
+      padding: 80px 30px;
+      background: #e8e3d3;
+      position: relative;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    .galeria::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(0, 0, 0, 0.05) 0%, transparent 50%);
+      z-index: 1;
+    }
+
+    .galeria>* {
+      position: relative;
+      z-index: 2;
+    }
+
+    .galeria h2 {
+      font-size: 4rem;
+      margin-bottom: 60px;
+      color: #3a3a3a;
+      font-weight: 300;
+      text-align: center;
+      text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
+      letter-spacing: 3px;
+    }
+
+    .galeria-grid {
+      column-count: 4;
+      column-gap: 12px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .galeria-grid a {
+      display: inline-block;
+      width: 100%;
+      margin-bottom: 12px;
+      position: relative;
+      text-decoration: none;
+      color: #333;
+      break-inside: avoid;
+    }
+
+    .galeria-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      transition: transform 0.2s;
+    }
+
+    .galeria-grid img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Información sobre la imagen al pasar el cursor */
+    .galeria-grid .info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 10px;
+      border-radius: 0 0 8px 8px;
+      font-size: 0.95rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .galeria-grid a:hover .info {
+      opacity: 1;
+    }
+
+    /* Lightbox - REDISEÑADO para tu estructura HTML */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .lightbox img {
+      max-width: 85%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .lightbox h3 {
+      color: white;
+      margin: 0 0 8px 0;
+      font-size: 1.8rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-align: center;
+      position: fixed;
+      bottom: 80px;
+      left: 0;
+      right: 0;
+      z-index: 10001;
+    }
+
+    .lightbox p {
+      color: #ccc;
+      margin: 0;
+      font-size: 1.2rem;
+      font-style: italic;
+      opacity: 0.9;
+      text-align: center;
+      position: fixed;
+      bottom: 40px;
+      left: 0;
+      right: 0;
+      z-index: 10001;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 10px 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .cerrar {
+      position: fixed;
+      top: 30px;
+      right: 40px;
+      font-size: 40px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 10002;
+      transition: all 0.3s ease;
+      line-height: 1;
+      background: rgba(0, 0, 0, 0.6);
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      backdrop-filter: blur(10px);
+    }
+
+    .cerrar:hover {
+      color: #CD5C5C;
+      background: rgba(0, 0, 0, 0.8);
+      transform: scale(1.1);
+    }
+
+    /* Contacto minimalista estilo museo */
+    .contacto {
+      padding: 80px 50px 60px 50px;
+      background: #1a1a1a;
+      color: #c9a96e;
+      margin: 0;
+    }
+
+    .contacto-container {
+      max-width: 400px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contacto h2 {
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: #c9a96e;
+      font-family: 'Georgia', serif;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .contacto-info {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .contacto-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #2a2a2a;
+      transition: border-color 0.3s ease;
+    }
+
+    .contacto-item:hover {
+      border-bottom-color: #c9a96e;
+    }
+
+    .contacto-item .label {
+      color: #888;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      width: 100px;
+      flex-shrink: 0;
+      text-align: left;
+    }
+
+    .contacto-item .value {
+      color: #c9a96e;
+      font-size: 1.1rem;
+      margin-left: 20px;
+      text-align: left;
+    }
+
+    .contacto-item a {
+      color: #c9a96e;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contacto-item a:hover {
+      color: #e6c591;
+    }
+
+    /* Footer continuo sin espacios */
+    footer {
+      background: #1a1a1a;
+      color: #666;
+      text-align: center;
+      padding: 30px;
+      font-size: 0.85rem;
+      border-top: 1px solid #2a2a2a;
+      margin: 0;
+    }
+
+    footer p {
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    /* Responsive - COMPLETAMENTE MEJORADO */
+    
+    /* Tablets */
+    @media (max-width: 1024px) {
+      .galeria-grid {
+        column-count: 3;
+        column-gap: 10px;
+      }
+
+      .galeria {
+        padding: 60px 25px;
+      }
+
+      .biografia {
+        padding: 60px 30px;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Hero móvil */
+      .hero {
+        background-attachment: scroll; /* Importante para móviles */
+        min-height: 100vh;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+      }
+
+      /* Navegación móvil */
+      nav ul {
+        padding: 6px 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      nav ul li {
+        margin: 5px 10px;
+      }
+
+      nav ul li a {
+        font-size: 0.8rem;
+      }
+
+      /* Biografía móvil */
+      .biografia {
+        flex-direction: column;
+        padding: 50px 20px;
+        gap: 30px;
+      }
+
+      .bio-imagen,
+      .bio-texto {
+        flex: none;
+        min-width: auto;
+        text-align: center;
+      }
+
+      .bio-texto h2 {
+        font-size: 2rem;
+        text-align: center;
+      }
+
+      .bio-texto p {
+        text-align: left;
+      }
+
+      /* Galería móvil */
+      .galeria {
+        padding: 50px 15px;
+      }
+
+      .galeria h2 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+      }
+
+      .galeria-grid {
+        column-count: 2;
+        column-gap: 8px;
+      }
+
+      /* Lightbox móvil */
+      .lightbox {
+        padding: 15px;
+      }
+
+      .lightbox img {
+        max-height: 60vh;
+        max-width: 90%;
+      }
+
+      .lightbox h3 {
+        font-size: 1.4rem;
+        bottom: 70px;
+      }
+
+      .lightbox p {
+        font-size: 1rem;
+        bottom: 30px;
+        padding: 8px 15px;
+      }
+
+      .cerrar {
+        top: 20px;
+        right: 25px;
+        font-size: 35px;
+        width: 45px;
+        height: 45px;
+      }
+
+      /* Contacto móvil */
+      .contacto {
+        padding: 50px 20px;
+      }
+
+      .contacto-container {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      /* Hero móvil pequeño */
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      /* Galería móvil pequeño */
+      .galeria-grid {
+        column-count: 1;
+        column-gap: 0;
+        max-width: 100%;
+      }
+
+      .galeria-grid a {
+        margin-bottom: 15px;
+      }
+
+      .galeria h2 {
+        font-size: 2rem;
+        letter-spacing: 1px;
+      }
+
+      /* Biografía móvil pequeño */
+      .biografia {
+        padding: 40px 15px;
+      }
+
+      .bio-imagen img {
+        max-width: 300px;
+      }
+
+      /* Lightbox móvil pequeño */
+      .lightbox img {
+        max-height: 50vh;
+        max-width: 95%;
+      }
+
+      .lightbox h3 {
+        font-size: 1.2rem;
+        bottom: 60px;
+      }
+
+      .lightbox p {
+        font-size: 0.9rem;
+        bottom: 25px;
+        padding: 6px 10px;
+      }
+
+      .cerrar {
+        top: 15px;
+        right: 20px;
+        font-size: 30px;
+        width: 40px;
+        height: 40px;
+      }
+
+      /* Contacto móvil pequeño */
+      .contacto-item {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-align: center;
+      }
+
+      .contacto-item .label {
+        text-align: center;
+        width: auto;
+      }
+
+      .contacto-item .value {
+        margin-left: 0;
+        text-align: center;
+      }
+    }
+
+    /* Landscape móvil */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .hero {
+        height: 100vh;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .lightbox img {
+        max-height: 65vh;
+      }
+
+      .lightbox h3 {
+        bottom: 65px;
+      }
+
+      .lightbox p {
+        bottom: 25px;
+        padding: 8px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#biografia">Autor</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="hero-text">
+      <h1>Entre Trazos y Memorias</h1>
+      <p>"Cada pincelada guarda una historia, cada cuadro abre una puerta al alma"</p>
+    </div>
+  </section>
+
+  <section id="biografia" class="biografia">
+    <div class="bio-imagen">
+      <img src="img/artista.jpg" alt="Foto del Artista">
+    </div>
+    <div class="bio-texto">
+      <h2>Patricio Quelal</h2>
+      <p>
+        Wilson Patricio Quelal López nació el 2 de febrero de 1962 en San Antonio de Ibarra, Ecuador. De nacionalidad
+        ecuatoriana, creció en un entorno profundamente artístico. Es hijo de María Esther López y de Segundo Quelal
+        Ramírez, reconocido escultor religioso de San Antonio, discípulo del célebre Mariano Reyes. Desde temprana edad,
+        Wilson Patricio estuvo inmerso en el mundo del arte, influenciado por la tradición familiar y el legado
+        escultórico de su padre.
+      </p>
+      <p>
+        Realizó sus estudios primarios en la Escuela Juan Montalvo y se graduó en el Colegio Instituto Daniel Reyes,
+        institución emblemática en la formación de artistas en Ecuador. Más adelante, cursó estudios superiores en la
+        Universidad Central del Ecuador y en la Universidad UTE, enfocándose en el campo del diseño gráfico.
+        En el ámbito profesional, ha tenido una destacada trayectoria como diseñador gráfico. Fue docente en el
+        Instituto Internacional de Diseño, y trabajó en la revista Magazine Internacional. También colaboró en el diseño
+        y diagramación de publicaciones como la revista Nuestra (Tulcán) y Umbral, de la Cámara del Libro. Su
+        experiencia editorial se consolidó en la Fundación Ecuatoriana de Promoción y Apoyo a los Trabajadores (FEPAT),
+        donde realizó diseño de libros, folletos, revistas, pancartas y otros materiales gráficos. Además, formó parte
+        del equipo de diseño de la Central Ecuatoriana de Organizaciones Clasistas (CEDOC) y trabajó en el ámbito
+        publicitario con reconocidas agencias como Delta Publicidad, Citra, Lautrec, entre otras.
+      </p>
+      <p>
+        En su faceta artística, más allá del diseño gráfico, Wilson Patricio Quelal López ha desarrollado una intensa
+        labor como escultor y pintor. Se ha especializado en la elaboración de escultura religiosa. Entre sus obras más
+        reconocidas se destaca una escultura monumental de 4 metros de la Virgen de Huaca, actualmente ubicada en la
+        provincia del Carchi, un referente cultural y devocional en la región.
+        Como pintor, ha participado en numerosas exposiciones de arte a lo largo del país. Sus obras han sido
+        presentadas en espacios como la Casa de la Cultura Ecuatoriana de Imbabura, la Casa de la Cultura del Azuay
+        (Cuenca) y en la Universidad Católica del Ecuador, entre otros escenarios culturales.
+      </p>
+    </div>
+  </section>
+
+  <section id="galeria" class="galeria">
+    <h2>Obras</h2>
+    <div class="galeria-grid">
+
+      <a href="#obra1">
+        <img src="img/obra1.jpg" alt="Obra 1">
+        <div class="info"><strong>Camino de la Hacienda</strong><br>Técnica: Acuarela</div>
+      </a>
+      <div id="obra1" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra1.jpg" alt="Obra 1">
+        <h3>Camino de la Hacienda</h3>
+        <p>Técnica: Acuarela</p>
+      </div>
+
+      <a href="#obra2">
+        <img src="img/obra2.jpg" alt="Obra 2">
+        <div class="info"><strong>Patio Colonial</strong><br>Técnica: Óleo sobre tabla triplex</div>
+      </a>
+      <div id="obra2" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra2.jpg" alt="Obra 2">
+        <h3>Patio Colonial</h3>
+        <p>Técnica: Óleo sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra3">
+        <img src="img/obra3.jpg" alt="Obra 3">
+        <div class="info"><strong>Hogar en la Cima</strong><br>Técnica: Acuarela</div>
+      </a>
+      <div id="obra3" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra3.jpg" alt="Obra 3">
+        <h3>Hogar en la Cima</h3>
+        <p>Técnica: Acuarela</p>
+      </div>
+
+      <a href="#obra4">
+        <img src="img/obra4.jpg" alt="Obra 4">
+        <div class="info"><strong>Memorias del Río</strong><br>Técnica: Acuarela</div>
+      </a>
+      <div id="obra4" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra4.jpg" alt="Obra 4">
+        <h3>Memorias del Río</h3>
+        <p>Técnica: Acuarela</p>
+      </div>
+
+      <a href="#obra5">
+        <img src="img/obra5.jpg" alt="Obra 5">
+        <div class="info"><strong>Quito Antiguo</strong><br>Técnica: Acuarela</div>
+      </a>
+      <div id="obra5" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra5.jpg" alt="Obra 5">
+        <h3>Quito Antiguo</h3>
+        <p>Técnica: Acuarela</p>
+      </div>
+
+      <a href="#obra6">
+        <img src="img/obra6.jpg?v=3" alt="Obra 6">
+        <div class="info"><strong>Tejados Bajo el Sol Andino</strong><br>Técnica: Acuarela</div>
+      </a>
+
+      <div id="obra6" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra6.jpg?v=3" alt="Obra 6">
+        <h3>Tejados Bajo el Sol Andino</h3>
+        <p>Técnica: Acuarela</p>
+      </div>
+
+
+
+      <a href="#obra7">
+        <img src="img/obra7.jpg" alt="Obra 7">
+        <div class="info"><strong>Almas Gemelas</strong><br>Técnica: Acrílico</div>
+      </a>
+      <div id="obra7" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra7.jpg" alt="Obra 7">
+        <h3>Almas Gemelas</h3>
+        <p>Técnica: Acrílico</p>
+      </div>
+
+      <a href="#obra8">
+        <img src="img/obra8.jpg" alt="Obra 8">
+        <div class="info"><strong>La Mirada</strong><br>Técnica: Acrílico</div>
+      </a>
+      <div id="obra8" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra8.jpg" alt="Obra 8">
+        <h3>La Mirada</h3>
+        <p>Técnica: Acrílico</p>
+      </div>
+
+      <a href="#obra9">
+        <img src="img/obra9.jpg" alt="Obra 9">
+        <div class="info"><strong>La Manzana del Deseo</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra9" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra9.jpg" alt="Obra 9">
+        <h3>La Manzana del Deseo</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra10">
+        <img src="img/obra10.jpg" alt="Obra 10">
+        <div class="info"><strong>Sentimiento de Madre</strong><br>Técnica: Rapidógrafo</div>
+      </a>
+      <div id="obra10" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra10.jpg" alt="Obra 10">
+        <h3>Sentimiento de Madre</h3>
+        <p>Técnica: Rapidógrafo</p>
+      </div>
+
+      <a href="#obra11">
+        <img src="img/obra11.jpg" alt="Obra 11">
+        <div class="info"><strong>Conexión Sagrada</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra11" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra11.jpg" alt="Obra 11">
+        <h3>Conexión Sagrada</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra12">
+        <img src="img/obra12.jpg" alt="Obra 12">
+        <div class="info"><strong>Refugio</strong><br>Técnica: Rapidógrafo</div>
+      </a>
+      <div id="obra12" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra12.jpg" alt="Obra 12">
+        <h3>Refugio</h3>
+        <p>Técnica: Rapidógrafo</p>
+      </div>
+
+      <a href="#obra13">
+        <img src="img/obra13.jpg" alt="Obra 13">
+        <div class="info"><strong>Bodegón Frutal</strong><br>Técnica: Óleo</div>
+      </a>
+      <div id="obra13" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra13.jpg" alt="Obra 13">
+        <h3>Bodegón Frutal</h3>
+        <p>Técnica: Óleo</p>
+      </div>
+
+      <a href="#obra14">
+        <img src="img/obra14.jpg" alt="Obra 14">
+        <div class="info"><strong>Elasticidad</strong><br>Técnica: Aerógrafo</div>
+      </a>
+      <div id="obra14" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra14.jpg" alt="Obra 14">
+        <h3>Elasticidad</h3>
+        <p>Técnica: Aerógrafo</p>
+      </div>
+
+      <a href="#obra15">
+        <img src="img/obra15.jpg" alt="Obra 15">
+        <div class="info"><strong>Lazos Eternos</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra15" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra15.jpg" alt="Obra 15">
+        <h3>Lazos Eternos</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra16">
+        <img src="img/obra16.jpg" alt="Obra 16">
+        <div class="info"><strong>Unión Familiar</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra16" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra16.jpg" alt="Obra 16">
+        <h3>Unión Familiar</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra17">
+        <img src="img/obra17.jpg" alt="Obra 17">
+        <div class="info"><strong>Comunicación</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra17" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra17.jpg" alt="Obra 17">
+        <h3>Comunicación</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra18">
+        <img src="img/obra18.jpg" alt="Obra 18">
+        <div class="info"><strong>La Mirada Lunar</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra18" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra18.jpg" alt="Obra 18">
+        <h3>La Mirada Lunar</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra19">
+        <img src="img/obra19.jpg" alt="Obra 19">
+        <div class="info"><strong>Doble Identidad</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra19" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra19.jpg" alt="Obra 19">
+        <h3>Doble Identidad</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra20">
+        <img src="img/obra20.jpg" alt="Obra 20">
+        <div class="info"><strong>Bajo el Puente</strong><br>Técnica: Acuarela</div>
+      </a>
+      <div id="obra20" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra20.jpg" alt="Obra 20">
+        <h3>Bajo el Puente</h3>
+        <p>Técnica: Acuarela</p>
+      </div>
+
+      <a href="#obra21">
+        <img src="img/obra21.jpg" alt="Obra 21">
+        <div class="info"><strong>Recuerdos del Mundo</strong><br>Técnica: Collage</div>
+      </a>
+      <div id="obra21" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra21.jpg" alt="Obra 21">
+        <h3>Recuerdos del Mundo</h3>
+        <p>Técnica: Collage</p>
+      </div>
+
+      <a href="#obra22">
+        <img src="img/obra22.jpg" alt="Obra 22">
+        <div class="info"><strong>Protección Materna</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra22" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra22.jpg" alt="Obra 22">
+        <h3>Protección Materna</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra23">
+        <img src="img/obra23.jpg" alt="Obra 23">
+        <div class="info"><strong>Doble Personalidad</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra23" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra23.jpg" alt="Obra 23">
+        <h3>Doble Personalidad</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra24">
+        <img src="img/obra24.jpg" alt="Obra 24">
+        <div class="info"><strong>Ciudad Mágica</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra24" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra24.jpg" alt="Obra 24">
+        <h3>Ciudad Mágica</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra25">
+        <img src="img/obra25.jpg" alt="Obra 25">
+        <div class="info"><strong>Gracia en Movimiento</strong><br>Técnica: Rapidógrafo</div>
+      </a>
+      <div id="obra25" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra25.jpg" alt="Obra 25">
+        <h3>Gracia en Movimiento</h3>
+        <p>Técnica: Rapidógrafo</p>
+      </div>
+
+      <a href="#obra26">
+        <img src="img/obra26.jpg" alt="Obra 26">
+        <div class="info"><strong>Anclados</strong><br>Técnica: Rapidógrafo</div>
+      </a>
+      <div id="obra26" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra26.jpg" alt="Obra 26">
+        <h3>Anclados</h3>
+        <p>Técnica: Rapidógrafo</p>
+      </div>
+
+      <a href="#obra27">
+        <img src="img/obra27.jpg" alt="Obra 27">
+        <div class="info"><strong>Magnolias de la Tierra</strong><br>Técnica: Óleo sobre tabla triplex</div>
+      </a>
+      <div id="obra27" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra27.jpg" alt="Obra 27">
+        <h3>Magnolias de la Tierra</h3>
+        <p>Técnica: Óleo sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra28">
+        <img src="img/obra28.jpg" alt="Obra 28">
+        <div class="info"><strong>Unión Floral</strong><br>Técnica: Óleo sobre tabla triplex</div>
+      </a>
+      <div id="obra28" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra28.jpg" alt="Obra 28">
+        <h3>Unión Floral</h3>
+        <p>Técnica: Óleo sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra29">
+        <img src="img/obra29.jpg" alt="Obra 29">
+        <div class="info"><strong>Eterna Primavera</strong><br>Técnica: Óleo sobre tabla triplex</div>
+      </a>
+      <div id="obra29" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra29.jpg" alt="Obra 29">
+        <h3>Eterna Primavera</h3>
+        <p>Técnica: Óleo sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra30">
+        <img src="img/obra30.jpg" alt="Obra 30">
+        <div class="info"><strong>Alegría de las Margaritas</strong><br>Técnica: Óleo sobre tabla triplex</div>
+      </a>
+      <div id="obra30" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra30.jpg" alt="Obra 30">
+        <h3>Alegría de las Margaritas</h3>
+        <p>Técnica: Óleo sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra31">
+        <img src="img/obra31.jpg" alt="Obra 31">
+        <div class="info"><strong>Rincón del Descanso</strong><br>Técnica: Óleo con textura sobre tabla triplex</div>
+      </a>
+      <div id="obra31" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra31.jpg" alt="Obra 31">
+        <h3>Rincón del Descanso</h3>
+        <p>Técnica: Óleo con textura sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra32">
+        <img src="img/obra32.jpg" alt="Obra 32">
+        <div class="info"><strong>Bodegón del Desierto</strong><br>Técnica: Óleo sobre lienzo</div>
+      </a>
+      <div id="obra32" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra32.jpg" alt="Obra 32">
+        <h3>Bodegón del Desierto</h3>
+        <p>Técnica: Óleo sobre lienzo</p>
+      </div>
+
+      <a href="#obra33">
+        <img src="img/obra33.jpg" alt="Obra 33">
+        <div class="info"><strong>El Río de las Montañas</strong><br>Técnica: Óleo con textura sobre tabla triplex</div>
+      </a>
+      <div id="obra33" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra33.jpg" alt="Obra 33">
+        <h3>El Río de las Montañas</h3>
+        <p>Técnica: Óleo con textura sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra34">
+        <img src="img/obra34.jpg" alt="Obra 34">
+        <div class="info"><strong>Las Tres Almas</strong><br>Técnica: Óleo con textura sobre tabla triplex</div>
+      </a>
+      <div id="obra34" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra34.jpg" alt="Obra 34">
+        <h3>Las Tres Almas</h3>
+        <p>Técnica: Óleo con textura sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra35">
+        <img src="img/obra35.jpg" alt="Obra 35">
+        <div class="info"><strong>Cosecha en Abundancia</strong><br>Técnica: Óleo sobre tabla triplex</div>
+      </a>
+      <div id="obra35" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra35.jpg" alt="Obra 35">
+        <h3>Cosecha en Abundancia</h3>
+        <p>Técnica: Óleo sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra36">
+        <img src="img/obra36.jpg" alt="Obra 36">
+        <div class="info"><strong>Casas de la Colina</strong><br>Técnica: Óleo con textura sobre tabla triplex</div>
+      </a>
+      <div id="obra36" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra36.jpg" alt="Obra 36">
+        <h3>Casas de la Colina</h3>
+        <p>Técnica: Óleo con textura sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra37">
+        <img src="img/obra37.jpg" alt="Obra 37">
+        <div class="info"><strong>Maridaje</strong><br>Técnica: Óleo sobre tabla triplex</div>
+      </a>
+      <div id="obra37" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra37.jpg" alt="Obra 37">
+        <h3>Maridaje</h3>
+        <p>Técnica: Óleo sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra38">
+        <img src="img/obra38.jpg" alt="Obra 38">
+        <div class="info"><strong>La Danza del Cisne</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra38" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra38.jpg" alt="Obra 38">
+        <h3>La Danza del Cisne</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra39">
+        <img src="img/obra39.jpg" alt="Obra 39">
+        <div class="info"><strong>El Sol y la Luna</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra39" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra39.jpg" alt="Obra 39">
+        <h3>El Sol y la Luna</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra40">
+        <img src="img/obra40.jpg" alt="Obra 40">
+        <div class="info"><strong>Escencia de la Arquitectura</strong><br>Técnica: Óleo con textura sobre tabla triplex
+        </div>
+      </a>
+      <div id="obra40" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra40.jpg" alt="Obra 40">
+        <h3>Escencia de la Arquitectura</h3>
+        <p>Técnica: Óleo con textura sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra41">
+        <img src="img/obra41.jpg" alt="Obra 41">
+        <div class="info"><strong>Tranquilidad Rural</strong><br>Técnica: Óleo sobre lienzo</div>
+      </a>
+      <div id="obra41" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra41.jpg" alt="Obra 41">
+        <h3>Tranquilidad Rural</h3>
+        <p>Técnica: Óleo sobre lienzo</p>
+      </div>
+
+      <a href="#obra42">
+        <img src="img/obra42.jpg" alt="Obra 42">
+        <div class="info"><strong>Renacimiento</strong><br>Técnica: Aerógrafo</div>
+      </a>
+      <div id="obra42" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra42.jpg" alt="Obra 42">
+        <h3>Renacimiento</h3>
+        <p>Técnica: Aerógrafo</p>
+      </div>
+
+      <a href="#obra43">
+        <img src="img/obra43.jpg" alt="Obra 43">
+        <div class="info"><strong>Casa en la loma</strong><br>Técnica: Óleo en lienzo</div>
+      </a>
+      <div id="obra43" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra43.jpg" alt="Obra 43">
+        <h3>Casa en la loma</h3>
+        <p>Técnica: Óleo en lienzo</p>
+      </div>
+
+      <a href="#obra44">
+        <img src="img/obra44.jpg" alt="Obra 44">
+        <div class="info"><strong>Nido en la Ciudad</strong><br>Técnica: Óleo sobre tabla triplex</div>
+      </a>
+      <div id="obra44" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra44.jpg" alt="Obra 44">
+        <h3>Nido en la Ciudad</h3>
+        <p>Técnica: Óleo sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra45">
+        <img src="img/obra45.jpg" alt="Obra 45">
+        <div class="info"><strong>Hogar Campestre</strong><br>Técnica: Acuarela</div>
+      </a>
+      <div id="obra45" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra45.jpg" alt="Obra 45">
+        <h3>Hogar Campestre</h3>
+        <p>Técnica: Acuarela</p>
+      </div>
+
+      <a href="#obra46">
+        <img src="img/obra46.jpg" alt="Obra 46">
+        <div class="info"><strong>El Guardián</strong><br>Técnica: Óleo con textura sobre tabla triplex</div>
+      </a>
+      <div id="obra46" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra46.jpg" alt="Obra 46">
+        <h3>El Guardián</h3>
+        <p>Técnica: Óleo con textura sobre tabla triplex</p>
+      </div>
+
+      <a href="#obra48">
+        <img src="img/obra48.jpg" alt="Obra 48">
+        <div class="info"><strong>Geometría en Movimiento</strong><br>Técnica: Rapidógrafo</div>
+      </a>
+      <div id="obra48" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra48.jpg" alt="Obra 48">
+        <h3>Geometría en Movimiento</h3>
+        <p>Técnica: Rapidógrafo</p>
+      </div>
+
+      <a href="#obra49">
+        <img src="img/obra49.jpg" alt="Obra 49">
+        <div class="info"><strong>Arquitectura Fantástica</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra49" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra49.jpg" alt="Obra 49">
+        <h3>Arquitectura Fantástica</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra50">
+        <img src="img/obra50.jpg" alt="Obra 50">
+        <div class="info"><strong>Cosmo Abstracto</strong><br>Técnica: Rapidógrafo</div>
+      </a>
+      <div id="obra50" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra50.jpg" alt="Obra 50">
+        <h3>Cosmo Abstracto</h3>
+        <p>Técnica: Rapidógrafo</p>
+      </div>
+
+      <a href="#obra51">
+        <img src="img/obra51.jpg" alt="Obra 51">
+        <div class="info"><strong>Pasión en Rojo</strong><br>Técnica: Estilizado</div>
+      </a>
+      <div id="obra51" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra51.jpg" alt="Obra 51">
+        <h3>Pasión en Rojo</h3>
+        <p>Técnica: Estilizado</p>
+      </div>
+
+      <a href="#obra52">
+        <img src="img/obra52.jpg" alt="Obra 52">
+        <div class="info"><strong>Paraíso Tropical</strong><br>Técnica: Marcadores</div>
+      </a>
+      <div id="obra52" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra52.jpg" alt="Obra 52">
+        <h3>Paraíso Tropical</h3>
+        <p>Técnica: Marcadores</p>
+      </div>
+
+      <a href="#obra53">
+        <img src="img/obra53.jpg" alt="Obra 53">
+        <div class="info"><strong>Entrelazadas</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra53" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra53.jpg" alt="Obra 53">
+        <h3>Entrelazadas</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra54">
+        <img src="img/obra54.jpg" alt="Obra 54">
+        <div class="info"><strong>Mirada Deconstruida</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra54" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra54.jpg" alt="Obra 54">
+        <h3>Mirada Deconstruida</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra55">
+        <img src="img/obra55.jpg" alt="Obra 55">
+        <div class="info"><strong>Felino en Flor</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra55" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra55.jpg" alt="Obra 55">
+        <h3>Felino en Flor</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra56">
+        <img src="img/obra56.jpg" alt="Obra 56">
+        <div class="info"><strong>El Enigma de las Formas</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra56" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra56.jpg" alt="Obra 56">
+        <h3>El Enigma de las Formas</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra57">
+        <img src="img/obra57.jpg" alt="Obra 57">
+        <div class="info"><strong>El Abrazo de la Noche</strong><br>Técnica: Mixta</div>
+      </a>
+      <div id="obra57" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra57.jpg" alt="Obra 57">
+        <h3>El Abrazo de la Noche</h3>
+        <p>Técnica: Mixta</p>
+      </div>
+
+      <a href="#obra58">
+        <img src="img/obra58.jpg" alt="Obra 58">
+        <div class="info"><strong>Monograma de Oro</strong><br>Técnica: Aerógrafo</div>
+      </a>
+      <div id="obra58" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra58.jpg" alt="Obra 58">
+        <h3>Monograma de Oro</h3>
+        <p>Técnica: Aerógrafo</p>
+      </div>
+
+      <a href="#obra59">
+        <img src="img/obra59.jpg" alt="Obra 59">
+        <div class="info"><strong>Laguna entre los Páramos</strong><br>Técnica: Acuarela</div>
+      </a>
+      <div id="obra59" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra59.jpg" alt="Obra 59">
+        <h3>Laguna entre los Páramos</h3>
+        <p>Técnica: Acuarela</p>
+      </div>
+
+      <a href="#obra60">
+        <img src="img/obra60.jpg" alt="Obra 60">
+        <div class="info"><strong>Casas en la Montaña</strong><br>Técnica: Acuarela</div>
+      </a>
+      <div id="obra60" class="lightbox">
+        <a href="#" class="cerrar">&times;</a>
+        <img src="img/obra60.jpg" alt="Obra 60">
+        <h3>Casas en la Montaña</h3>
+        <p>Técnica: Acuarela</p>
+      </div>
+
+
+    </div> <!-- cierre .galeria-grid -->
+  </section> <!-- cierre sección .galeria -->
+
+  <section id="contacto" class="contacto">
+    <div class="contacto-container">
+      <h2>Contáctame</h2>
+      <div class="contacto-info">
+        <div class="contacto-item">
+          <span class="label">Teléfono</span>
+          <span class="value"><a href="tel:+593986200965">+593 98 620 0965</a></span>
+        </div>
+        <div class="contacto-item">
+          <span class="label">Instagram</span>
+          <span class="value"><a href="https://instagram.com/patricioquelal" target="_blank">@patricioquelal</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Mily22. Todos los derechos reservados.</p>
+  </footer>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const galleryLinks = document.querySelectorAll('.galeria-grid a');
+      const closeButtons = document.querySelectorAll('.lightbox .cerrar');
+
+      galleryLinks.forEach(link => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault(); // Evita que el navegador salte a la ancla
+          const targetId = link.getAttribute('href').substring(1);
+          const lightbox = document.getElementById(targetId);
+          if (lightbox) {
+            lightbox.style.display = 'flex'; // Muestra el lightbox
+          }
+        });
+      });
+
+      closeButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
+          event.preventDefault(); // Evita el comportamiento por defecto del enlace
+          const lightbox = event.target.closest('.lightbox');
+          if (lightbox) {
+            lightbox.style.display = 'none'; // Oculta el lightbox
+          }
+        });
+      });
+
+      // Oculta el lightbox al hacer clic en el área oscura
+      document.addEventListener('click', (event) => {
+        if (event.target.classList.contains('lightbox')) {
+          event.target.style.display = 'none';
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>
+
+ <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const galleryLinks = document.querySelectorAll('.galeria-grid a');
+      const closeButtons = document.querySelectorAll('.lightbox .cerrar');
+
+      galleryLinks.forEach(link => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault(); // Evita que el navegador salte a la ancla
+          const targetId = link.getAttribute('href').substring(1);
+          const lightbox = document.getElementById(targetId);
+          if (lightbox) {
+            lightbox.style.display = 'flex'; // Muestra el lightbox
+            document.body.style.overflow = 'hidden'; // Prevenir scroll del body
+          }
+        });
+      });
+
+      closeButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
+          event.preventDefault(); // Evita el comportamiento por defecto del enlace
+          const lightbox = event.target.closest('.lightbox');
+          if (lightbox) {
+            lightbox.style.display = 'none'; // Oculta el lightbox
+            document.body.style.overflow = 'auto'; // Restaurar scroll del body
+          }
+        });
+      });
+
+      // Oculta el lightbox al hacer clic en el área oscura
+      document.addEventListener('click', (event) => {
+        if (event.target.classList.contains('lightbox')) {
+          event.target.style.display = 'none';
+          document.body.style.overflow = 'auto'; // Restaurar scroll del body
+        }
+      });
+
+      // Cerrar lightbox con tecla Escape
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          const openLightbox = document.querySelector('.lightbox[style*="flex"]');
+          if (openLightbox) {
+            openLightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+          }
+        }
+      });
+    });
+
+    // Smooth scrolling para los enlaces del menú
+    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
